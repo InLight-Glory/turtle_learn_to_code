@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVG Graphics Workshop - Coding Champions</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/svg.css">
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
+</head>
+<body style="position: relative; min-height: 100vh;">
+    <!-- Confetti Overlay for Success Celebrations -->
+    <div class="confetti-canvas-container">
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <header>
+        <div class="container header-bar">
+            <div class="brand">
+                <h1>Coding Champions</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+            <div class="header-status">
+                <div class="theme-picker"></div>
+                <a class="profile-chip" href="profile.html" aria-label="Open profile">
+                    <span class="profile-chip-avatar" id="header-avatar">🐢</span>
+                    <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        <!-- Locked Banner -->
+        <div id="svg-locked-banner" style="background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; padding: 16px; border-radius: 12px; margin-bottom: 20px; display: none; align-items: center; justify-content: space-between;">
+            <div>
+                <strong style="font-size: 1.1rem; display: flex; align-items: center; gap: 8px;">🔒 SVG Workshop Locked</strong>
+                <p style="margin: 4px 0 0 0; font-size: 0.95rem; color: #b91c1c;">Complete all 12 projects to unlock writing and testing SVG code! (Progress: <span id="locked-banner-progress">0/12</span> projects completed)</p>
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <a href="projects.html" class="button" style="background: #e11d48; color: white; border: none; font-size: 0.9rem; padding: 8px 16px;">Go to Projects</a>
+                <a href="svg.html?preview=1" class="button button-secondary" style="border-color: #fda4af; color: #9f1239; font-size: 0.9rem; padding: 8px 16px;">Teacher Preview</a>
+            </div>
+        </div>
+
+        <!-- Interactive Workspace view -->
+        <div id="svg-workspace" class="svg-portal">
+            <!-- Sidebar for Levels -->
+            <aside class="svg-sidebar">
+                <button type="button" class="svg-sidebar-toggle" data-sidebar-toggle data-target=".svg-portal"
+                    data-storage-key="cc_svg_sidebar_collapsed_v1" aria-expanded="true"
+                    aria-label="Collapse progress sidebar" title="Collapse progress sidebar">
+                    <span aria-hidden="true">◀</span>
+                </button>
+                <div class="sidebar-header">
+                    <h3>SVG Workshop</h3>
+                    <p>Vector Shapes Academy</p>
+                </div>
+                <div id="sidebar-levels" class="levels-list">
+                    <!-- Loaded dynamically via svg.js -->
+                </div>
+            </aside>
+
+            <!-- Interactive Workspace -->
+            <section class="svg-workspace" style="background: transparent; box-shadow: none; padding: 0; margin-bottom: 0;">
+                <!-- Workspace Header Bar -->
+                <div class="svg-header-panel">
+                    <div class="svg-header-left">
+                        <h2 id="level-title">Level 1: Draw a Rectangle <span class="difficulty-pill difficulty-beginner">Beginner</span></h2>
+                    </div>
+                    <div class="svg-header-right">
+                        <div class="reward-badge">
+                            ⭐ <span id="reward-pts">+30 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Three-Pane Core Workspace -->
+                <div class="svg-panels-container">
+                    <!-- Left Stack: Learn + Apply -->
+                    <div class="panel-left-stack">
+                        <!-- Pane 1: Learn / Explain -->
+                        <div class="workspace-panel">
+                            <div class="panel-header">
+                                <h3>1. Explain (Learn the Rule)</h3>
+                            </div>
+                            <div id="panel-learn" class="panel-body">
+                                <div id="explanation-text" class="explanation-card">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div class="showcase-grid">
+                                    <div class="showcase-col">
+                                        <span class="showcase-title">Code to write</span>
+                                        <pre id="show-code-box" class="showcase-box"></pre>
+                                    </div>
+                                    <div class="showcase-col">
+                                        <span class="showcase-title">Output</span>
+                                        <div id="show-preview-box" class="showcase-box preview-output-container" style="min-height: 80px; padding: 10px; background: white; display: flex; align-items: center; justify-content: center;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 2: Apply / Editor -->
+                        <div class="workspace-panel">
+                            <div class="panel-header">
+                                <h3>2. Apply (Write SVG Code)</h3>
+                            </div>
+                            <div id="panel-apply" class="panel-body" style="display: flex; flex-direction: column;">
+                                <div id="goal-text" class="apply-goal">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div class="editor-wrapper">
+                                    <textarea id="svg-editor" class="svg-textarea" placeholder="Type your SVG tag here..." spellcheck="false"></textarea>
+                                    <div class="editor-actions">
+                                        <button id="svg-hint-btn" class="button button-secondary" style="padding: 8px 16px; font-size: 0.9em; border-radius: 8px; border-color: var(--svg-border-color); color: var(--svg-text-muted);">Show Hint</button>
+                                    </div>
+                                    <div id="svg-hint-text" class="hint-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Stack: Live Preview & Validation checks -->
+                    <div class="workspace-panel">
+                        <div class="panel-header">
+                            <h3>3. Live Canvas & Verify</h3>
+                        </div>
+                        <div id="panel-preview" class="panel-body" style="display: flex; flex-direction: column; gap: 16px;">
+                            <span class="showcase-title" style="margin-bottom: -10px;">Visual Canvas (200x200)</span>
+                            <div id="preview-render" class="preview-output-container" style="flex: 1; overflow: auto;">
+                                <!-- Live rendering of user input -->
+                            </div>
+                            
+                            <span class="showcase-title" style="margin-bottom: -10px;">Requirements Checklist</span>
+                            <div id="validation-checks" class="validation-checklist">
+                                <!-- Status ticks -->
+                            </div>
+
+                            <!-- Success Completion Widget -->
+                            <div id="success-banner" class="success-banner">
+                                <div class="success-banner-text">
+                                    <h4>🎉 Shape Completed!</h4>
+                                    <p>Points have been added to your wallet.</p>
+                                </div>
+                                <button id="svg-next-btn" class="button-success" style="color: #d97706;">Next Level ➔</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Coding Champions</p>
+        </div>
+    </footer>
+
+    <!-- Load scripts in order -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="svg.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Foundation Lesson — Coding Champions</title><link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../styles/theme-picker.css">
+    <script src="../styles/theme-picker.js" defer></script>
+</head>
+<body class="lesson-shell"><header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">CC</span><span>Coding Champions</span></a><div class="theme-header-actions"><div class="theme-picker"></div><a class="back-link" href="index.html#foundations">← Learning map</a></div></header>
+<main class="lesson-frame"><div class="lesson-context" id="lesson-context"></div><iframe id="lesson-player" title="Coding challenge player"></iframe></main>
+<script src="../data.js"></script><script src="curriculum.js"></script><script>
+const params = new URLSearchParams(location.search); const id = params.get('id'); const challenge = window.ALL_DATA.challenges[id];
+if (!challenge) { location.href = 'index.html'; } else {
+  const skills = window.CC_CURRICULUM.challengeSkills[id] || [];
+  document.title = challenge.title + ' — Coding Champions';
+  document.getElementById('lesson-context').innerHTML = '<div><p class="eyebrow">Foundation lesson</p><h1>' + challenge.title + '</h1></div><div class="skill-row">' + skills.map(skill => '<span>' + window.CC_CURRICULUM.concepts[skill][0] + '</span>').join('') + '</div>';
+  document.getElementById('lesson-player').src = '../challenge.html?id=' + encodeURIComponent(id);
+}
+</script></body></html>

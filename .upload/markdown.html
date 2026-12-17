@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markdown Academy - Coding Champions</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/markdown.css">
+
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
+</head>
+
+<body style="position: relative; min-height: 100vh;">
+    <!-- Confetti Overlay for Success Celebrations -->
+    <div class="confetti-canvas-container">
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <header>
+        <div class="container header-bar">
+            <div class="brand">
+                <h1>Coding Champions</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html" class="active"
+                            style="font-weight: bold; border-bottom: 2px solid var(--md-primary);">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+            <div class="header-status">
+                <div class="theme-picker"></div>
+                <a class="profile-chip" href="profile.html" aria-label="Open profile">
+                    <span class="profile-chip-avatar" id="header-avatar">🐢</span>
+                    <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin: 0 auto; padding: 20px;">
+        <div class="markdown-portal">
+            <!-- Sidebar for Progress & Levels -->
+            <aside class="md-sidebar">
+                <button type="button" class="md-sidebar-toggle" data-sidebar-toggle data-target=".markdown-portal"
+                    data-storage-key="cc_md_sidebar_collapsed_v1" aria-expanded="true"
+                    aria-label="Collapse progress sidebar" title="Collapse progress sidebar">
+                    <span aria-hidden="true">◀</span>
+                </button>
+                <div class="sidebar-header">
+                    <h3>Curriculum</h3>
+                    <p>Show then Apply Lessons</p>
+                </div>
+                <div id="sidebar-levels" class="levels-list">
+                    <!-- Loaded dynamically via markdown.js -->
+                </div>
+            </aside>
+
+            <!-- Interactive Workspace -->
+            <section class="md-workspace"
+                style="background: transparent; box-shadow: none; padding: 0; margin-bottom: 0;">
+                <!-- Workspace Header Bar -->
+                <div class="md-header-panel">
+                    <div class="md-header-left">
+                        <h2 id="level-title">Level 1: Headings <span
+                                class="difficulty-pill difficulty-beginner">Beginner</span></h2>
+                    </div>
+                    <div class="md-header-right">
+                        <div class="reward-badge">
+                            ⭐ <span id="reward-pts">+15 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Three-Pane Core Workspace -->
+                <div class="md-panels-container">
+                    <!-- Left Stack: Learn + Apply -->
+                    <div class="panel-left-stack">
+                        <!-- Pane 1: Learn / Show -->
+                        <div class="workspace-panel">
+                            <div class="panel-header">
+                                <h3>1. Show (Learn the Rule)</h3>
+                            </div>
+                            <div id="panel-learn" class="panel-body">
+                                <div id="explanation-text" class="explanation-card">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div class="showcase-grid">
+                                    <div class="showcase-col">
+                                        <span class="showcase-title">Code you write</span>
+                                        <pre id="show-code-box" class="showcase-box"></pre>
+                                    </div>
+                                    <div class="showcase-col">
+                                        <span class="showcase-title">How it looks</span>
+                                        <div id="show-preview-box" class="showcase-box preview-output-container"
+                                            style="min-height: 80px; padding: 10px; background: white;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 2: Apply / Editor -->
+                        <div class="workspace-panel">
+                            <div class="panel-header">
+                                <h3>2. Apply (Practice Yourself)</h3>
+                            </div>
+                            <div id="panel-apply" class="panel-body" style="display: flex; flex-direction: column;">
+                                <div id="goal-text" class="apply-goal">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div class="editor-wrapper">
+                                    <textarea id="md-editor" class="md-textarea"
+                                        placeholder="Type your markdown here..."></textarea>
+                                    <div class="editor-actions">
+                                        <button id="md-hint-btn" class="button button-secondary"
+                                            style="padding: 8px 16px; font-size: 0.9em; border-radius: 8px;">Show
+                                            Hint</button>
+                                    </div>
+                                    <div id="md-hint-text" class="hint-box"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Stack: Live Preview & Validation checks -->
+                    <div class="workspace-panel">
+                        <div class="panel-header">
+                            <h3>3. Live Result & Verify</h3>
+                        </div>
+                        <div id="panel-preview" class="panel-body"
+                            style="display: flex; flex-direction: column; gap: 16px;">
+                            <span class="showcase-title" style="margin-bottom: -10px;">Visual Live Preview</span>
+                            <div id="preview-render" class="preview-output-container"
+                                style="flex: 1; overflow-y: auto;">
+                                <!-- Live rendering of user input -->
+                            </div>
+
+                            <span class="showcase-title" style="margin-bottom: -10px;">Requirements Checklist</span>
+                            <div id="validation-checks" class="validation-checklist">
+                                <!-- Status ticks -->
+                            </div>
+
+                            <!-- Success Completion Widget -->
+                            <div id="success-banner" class="success-banner">
+                                <div class="success-banner-text">
+                                    <h4>🎉 Level Completed!</h4>
+                                    <p>Points have been added to your wallet.</p>
+                                </div>
+                                <button id="md-next-btn" class="button-success">Next Level ➔</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Coding Champions</p>
+        </div>
+    </footer>
+
+    <!-- Load scripts in order -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="markdown.js"></script>
+</body>
+
+</html>

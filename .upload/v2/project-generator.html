@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Random robot-client project briefs for HTML, React, and Dart practice.">
+<title>Robot Client Project Generator - Coding Champions</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="project-generator.css">
+    <link rel="stylesheet" href="../styles/theme-picker.css">
+    <script src="../styles/theme-picker.js" defer></script>
+</head>
+<body class="generator-page">
+<header class="site-header">
+<a class="brand" href="index.html"><span class="brand-mark">CC</span><span>Coding Champions</span></a>
+<nav aria-label="Main navigation">
+<a href="index.html#foundations">Foundations</a>
+<a href="index.html#paths">Language paths</a>
+<a href="project-generator.html" aria-current="page">Robot projects</a>
+<a href="../profile.html">Profile</a>
+</nav>
+<div class="theme-header-actions">
+    <div class="theme-picker"></div>
+    <div class="points"><span aria-hidden="true">⭐</span> <span id="point-count">0</span> pts</div>
+</div>
+</header>
+<main class="generator-main">
+<section class="generator-hero">
+<div>
+<p class="eyebrow">Random client briefs</p>
+<h1>Build from scratch. Test it. Submit to the robot client.</h1>
+<p class="lede">Generate a realistic request, code the response in the page editor, refresh the preview, then submit for a deterministic review. A perfect robot review awards 100 points.</p>
+</div>
+<div class="brief-controls" aria-label="Project generator controls">
+<label>Project track
+<select id="track-select">
+<option value="html">HTML one-page site</option>
+<option value="react">React component</option>
+<option value="dart">Dart / Flutter widget</option>
+</select>
+</label>
+<button id="generate-button" class="primary-button" type="button">Generate client request</button>
+<button id="restore-button" class="secondary-action" type="button">Restore last brief</button>
+</div>
+</section>
+<section class="client-brief" aria-labelledby="brief-title">
+<div class="robot-avatar" aria-hidden="true">🤖</div>
+<div>
+<p class="eyebrow" id="brief-track">Robot client</p>
+<h2 id="brief-title">Generate a client request to begin</h2>
+<p id="brief-story">The robot client will ask for a specific site, component, or widget with exact names, layout expectations, design ranges, and required content.</p>
+<div id="brief-tags" class="brief-tags"></div>
+</div>
+</section>
+<section class="requirement-grid" aria-label="Generated requirements">
+<article><h3>Required names</h3><ul id="required-names"></ul></article>
+<article><h3>Required order</h3><ol id="required-order"></ol></article>
+<article><h3>Design range</h3><ul id="design-range"></ul></article>
+<article><h3>Robot scoring</h3><p id="scoring-copy">100 points are awarded only when every requirement passes in one submitted review.</p><div class="score-meter"><span id="score-fill"></span></div><b id="score-copy">0%</b></article>
+</section>
+<section class="workspace-panel">
+<div class="editor-panel">
+<div class="panel-heading"><div><p class="eyebrow">Code from scratch</p><h2 id="editor-title">Editor</h2></div><button id="clear-button" class="secondary-action" type="button">Clear editor</button></div>
+<textarea id="project-editor" spellcheck="false" aria-label="Project code editor" placeholder="Generate a project, then code your response here."></textarea>
+<div class="editor-actions"><button id="test-button" class="secondary-action" type="button">Refresh & test</button><button id="submit-button" class="primary-button" type="button">Submit to robot client</button></div>
+</div>
+<div class="preview-panel">
+<div class="panel-heading"><div><p class="eyebrow">Preview / test</p><h2 id="preview-title">Live preview</h2></div><span id="preview-mode" class="status-pill">HTML</span></div>
+<iframe id="html-preview" title="Generated project preview" sandbox=""></iframe>
+<div id="static-preview" class="static-preview" hidden></div>
+</div>
+</section>
+<section class="robot-review" aria-live="polite">
+<div class="panel-heading"><div><p class="eyebrow">Robot review</p><h2 id="review-heading">No submission yet</h2></div><span id="award-copy" class="award-pill">0 pts</span></div>
+<div id="review-list" class="review-list"></div>
+</section>
+</main>
+<footer>
+<p>Coding Champions robot project generator · Generated briefs stay on this device.</p><a href="index.html">Back to v2 map</a>
+</footer>
+<script src="project-generator.js"></script>
+</body>
+</html>

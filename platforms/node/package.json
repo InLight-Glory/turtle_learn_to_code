@@ -1,0 +1,9 @@
+{
+  "name": "coding-champions-portable",
+  "version": "2.0.0-foundation",
+  "private": true,
+  "description": "Dependency-free local server for the Coding Champions curriculum.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "check": "node --check server.js" },
+  "engines": { "node": ">=18" }
+}

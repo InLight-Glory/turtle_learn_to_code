@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hare — nightmare mode</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="hare.css">
+</head>
+
+<body>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- ============================ DOORS ============================ -->
+    <section id="screen-doors" class="screen active">
+        <a class="escape-hatch" href="../index.html">← back to the slow world</a>
+
+        <div class="doors-stage">
+            <div class="eyes-slot" data-mood="idle"></div>
+
+            <p class="narrator" id="doors-line">hurry and choose a door, before i choose one for you<span
+                    class="dots">...</span></p>
+
+            <div class="countdown-ring" id="doors-timer">
+                <svg viewBox="0 0 44 44" aria-hidden="true">
+                    <circle class="ring-track" cx="22" cy="22" r="19"></circle>
+                    <circle class="ring-fill" id="doors-ring" cx="22" cy="22" r="19"></circle>
+                </svg>
+                <span id="doors-count">10</span>
+            </div>
+
+            <div class="doors" id="doors"></div>
+
+            <p class="fine-print">
+                One wrong answer ends the run. Five seconds to learn each idea. Everything you have already seen can
+                come back at any moment.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============================= RUN ============================= -->
+    <section id="screen-run" class="screen">
+        <header class="hud">
+            <div class="hud-left">
+                <span class="hud-door" id="hud-door">Python</span>
+                <span class="hud-depth">depth <b id="hud-depth">0</b></span>
+            </div>
+            <div class="hud-right">
+                <span class="hud-streak" id="hud-streak">streak 0</span>
+                <span class="hud-score"><b id="hud-score">0</b> pts</span>
+            </div>
+        </header>
+
+        <div class="timer-rail">
+            <div class="timer-bar" id="timer-bar"></div>
+        </div>
+
+        <main class="stage">
+            <!-- LEARN card: five seconds, then it is gone -->
+            <div class="card card-teach" id="card-teach">
+                <div class="card-tag">learn it — <span id="teach-count">5</span>s</div>
+                <h2 id="teach-title">Variables</h2>
+                <p class="rule" id="teach-rule"></p>
+                <pre class="snippet" id="teach-code"></pre>
+            </div>
+
+            <!-- APPLY card -->
+            <div class="card card-ask" id="card-ask">
+                <div class="card-tag" id="ask-tag">apply it</div>
+                <h2 class="prompt" id="ask-prompt"></h2>
+                <div class="options" id="ask-options"></div>
+                <form class="fill-form" id="ask-fill" autocomplete="off">
+                    <input id="ask-input" type="text" spellcheck="false" autocapitalize="off"
+                        placeholder="type it exactly" aria-label="Your answer">
+                    <button type="submit">send</button>
+                </form>
+                <p class="keys-hint" id="keys-hint">press 1 – 4</p>
+            </div>
+        </main>
+
+        <div class="eyes-corner">
+            <div class="eyes-slot small" data-mood="idle"></div>
+        </div>
+    </section>
+
+    <!-- ======================= FLASH (between) ======================= -->
+    <div id="flash" class="flash">
+        <div class="eyes-slot" data-mood="pleased"></div>
+        <p class="narrator" id="flash-line"></p>
+    </div>
+
+    <!-- ============================ DEATH ============================ -->
+    <div id="screen-fail" class="overlay">
+        <div class="overlay-inner">
+            <div class="eyes-slot big" data-mood="angry"></div>
+            <h1 class="verdict">Oh you must be a turtle<span class="dots">...</span></h1>
+            <p class="verdict-sub" id="fail-truth"></p>
+            <p class="verdict-score" id="fail-score"></p>
+            <p class="sending">sending you back in <b id="fail-count">5</b><span class="dots">...</span></p>
+        </div>
+    </div>
+
+    <!-- =========================== SURVIVED ========================== -->
+    <div id="screen-clear" class="overlay">
+        <div class="overlay-inner">
+            <div class="eyes-slot big" data-mood="pleased"></div>
+            <h1 class="verdict verdict-win">You just may be as fast as I<span class="dots">...</span></h1>
+            <p class="verdict-sub">Maybe you're not a turtle at all<span class="dots">...</span> Try another door.</p>
+            <p class="verdict-score" id="clear-score"></p>
+            <button class="door-again" id="clear-btn">back to the doors</button>
+        </div>
+    </div>
+
+    <!--
+        The Hare owns no curriculum. These are the turtle side's own lesson files,
+        loaded purely as data sources — edit a lesson over there and this updates.
+    -->
+    <script src="../data.js"></script>
+    <script src="../markdown.js"></script>
+    <script src="../linux.js"></script>
+    <script src="../svg.js"></script>
+
+    <script src="bridge.js"></script>
+    <script src="hare.js"></script>
+</body>
+
+</html>
