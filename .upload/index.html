@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Champions</title>
+    <link rel="stylesheet" href="style.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="container header-bar">
+            <div class="brand">
+                <h1>Coding Champions</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+            <div class="header-status">
+                <div class="theme-picker"></div>
+                <a class="profile-chip" href="profile.html" aria-label="Open profile">
+                    <span class="profile-chip-avatar" id="header-avatar">🐢</span>
+                    <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container">
+            <section id="intro">
+                <h2>Learn to Code, One Challenge at a Time</h2>
+                <p>Welcome to a world of creative coding! Our platform is designed for kids and teens from 4 to 18 to
+                    learn programming concepts in a fun, interactive, and rewarding way.</p>
+            </section>
+            <aside class="hare-teaser">
+                <div class="hare-teaser-eyes" aria-hidden="true"><span></span><span></span></div>
+                <div class="hare-teaser-copy">
+                    <h3>The Hare</h3>
+                    <p>Everything here is self-paced. <b>Down there it is not.</b> Five seconds to learn a
+                        concept, then apply it instantly — and anything you have already seen can come back at any
+                        moment. One wrong answer ends the run.</p>
+                </div>
+                <a class="hare-teaser-btn" href="hare/">choose a door →</a>
+            </aside>
+
+            <section id="features">
+                <h2>Features</h2>
+                <ul>
+                    <li>Engaging, age-appropriate challenges.</li>
+                    <li>Visual feedback with our friendly turtle.</li>
+                    <li>Progressive curriculum from basic blocks to advanced algorithms.</li>
+                    <li>No complex setup, just start coding!</li>
+                </ul>
+            </section>
+            <section id="challenge-selection">
+                <h2>Select a Challenge</h2>
+                <div id="grade-selection">
+                    <!-- Grade selection buttons will be populated by JS -->
+                </div>
+                <div id="set-selection">
+                    <!-- Set selection buttons will be populated by JS -->
+                </div>
+                <div id="challenge-list">
+                    <!-- Challenge links will be populated by JS -->
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Coding Champions</p>
+        </div>
+    </footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

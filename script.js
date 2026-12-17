@@ -125,6 +125,7 @@ function getEquipped() {
 function setEquipped(eq) {
     writeJson(STORAGE_KEYS.equipped, eq);
     updateHeaderStatus();
+    applyAvatarCosmetics();
 }
 
 function getProjectProgress() {
@@ -988,7 +989,7 @@ function executeLines(lines, argsMap = {}, budget) {
             }
             else if (lowerCommand === 'penup') penUp();
             else if (lowerCommand === 'pendown') penDown();
-            else if (lowerCommand === 'pencolor') penColor(String(cleanArgs));
+            else if (lowerCommand === 'pencolor' || lowerCommand === 'setcolor') penColor(String(cleanArgs));
             else if (state.functions[command]) {
                 // Execute User Function
                 const funcDef = state.functions[command];
@@ -1079,6 +1080,81 @@ function initProjectsPage() {
 
         list.appendChild(card);
     });
+
+    // Render SVG section
+    const svgSection = document.getElementById('svg-workshop-section');
+    if (svgSection) {
+        svgSection.innerHTML = '';
+        
+        let completedProjectsCount = 0;
+        projects.forEach(project => {
+            const entry = pp[project.id] || { completedSteps: [] };
+            const completedCount = Array.isArray(entry.completedSteps) ? entry.completedSteps.length : 0;
+            const total = Array.isArray(project.steps) ? project.steps.length : 0;
+            if (completedCount >= total && total > 0) {
+                completedProjectsCount++;
+            }
+        });
+
+        const allDone = completedProjectsCount >= projects.length && projects.length > 0;
+
+        const header = document.createElement('h2');
+        header.textContent = 'SVG Graphics Workshop';
+        svgSection.appendChild(header);
+
+        const card = document.createElement('div');
+        card.className = `card ${allDone ? '' : 'is-locked'}`;
+        card.style.display = 'flex';
+        card.style.flexDirection = 'row';
+        card.style.alignItems = 'center';
+        card.style.gap = '20px';
+        card.style.padding = '24px';
+        if (!allDone) {
+            card.style.opacity = '0.75';
+            card.style.background = 'var(--wash)';
+        }
+
+        const icon = document.createElement('div');
+        icon.style.fontSize = '48px';
+        icon.textContent = allDone ? '🎨' : '🔒';
+        
+        const details = document.createElement('div');
+        details.style.flex = '1';
+        
+        const title = document.createElement('h3');
+        title.style.margin = '0 0 6px 0';
+        title.textContent = allDone ? 'SVG Workshop - Unlocked!' : 'SVG Workshop (Locked)';
+        
+        const desc = document.createElement('p');
+        desc.style.margin = '0 0 12px 0';
+        desc.style.color = '#64748b';
+        desc.textContent = allDone 
+            ? 'Awesome job completing all 12 projects! You are ready to build SVG graphics from scratch using code.' 
+            : `Complete all 12 projects to unlock this advanced graphics workshop. (Current progress: ${completedProjectsCount} / ${projects.length} projects completed)`;
+
+        const btn = document.createElement('a');
+        btn.className = 'button';
+        btn.style.alignSelf = 'flex-start';
+        if (allDone) {
+            btn.href = 'svg.html';
+            btn.textContent = 'Enter Workshop';
+        } else {
+            btn.href = '#';
+            btn.style.background = '#94a3b8';
+            btn.style.cursor = 'not-allowed';
+            btn.style.boxShadow = 'none';
+            btn.textContent = 'Unlock in Progress';
+            btn.onclick = (e) => e.preventDefault();
+        }
+
+        details.appendChild(title);
+        details.appendChild(desc);
+        details.appendChild(btn);
+
+        card.appendChild(icon);
+        card.appendChild(details);
+        svgSection.appendChild(card);
+    }
 }
 
 function setMessage(el, text, kind = 'info') {
@@ -1088,24 +1164,87 @@ function setMessage(el, text, kind = 'info') {
     el.style.padding = '10px';
     el.style.borderRadius = '8px';
     el.style.border = kind === 'error' ? '1px solid #d8000c' : '1px solid var(--light-gray)';
-    el.style.background = kind === 'error' ? '#ffdddd' : '#ffffff';
+    el.style.background = kind === 'error' ? '#ffdddd' : 'var(--paper)';
     el.style.color = kind === 'error' ? '#d8000c' : 'var(--text-color)';
+}
+
+let shopPreviewTimeout = null;
+let shopPreviewInterval = null;
+let originalEquippedBeforePreview = null;
+
+function triggerShopPreview(item, button) {
+    if (!originalEquippedBeforePreview) {
+        originalEquippedBeforePreview = { ...getEquipped() };
+    }
+
+    if (shopPreviewTimeout) {
+        clearTimeout(shopPreviewTimeout);
+        shopPreviewTimeout = null;
+    }
+    if (shopPreviewInterval) {
+        clearInterval(shopPreviewInterval);
+        shopPreviewInterval = null;
+    }
+
+    const allPreviewBtns = document.querySelectorAll('.preview-btn');
+    allPreviewBtns.forEach(btn => {
+        btn.textContent = 'Preview';
+        btn.disabled = false;
+    });
+
+    const previewEq = { ...originalEquippedBeforePreview };
+    previewEq[item.slot] = item.id;
+
+    applyAvatarCosmetics(previewEq);
+
+    let secondsLeft = 5;
+    if (button) {
+        button.textContent = `Previewing (${secondsLeft}s)`;
+        button.disabled = true;
+    }
+
+    shopPreviewInterval = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft > 0) {
+            if (button) button.textContent = `Previewing (${secondsLeft}s)`;
+        } else {
+            clearInterval(shopPreviewInterval);
+            shopPreviewInterval = null;
+        }
+    }, 1000);
+
+    shopPreviewTimeout = setTimeout(() => {
+        if (shopPreviewInterval) {
+            clearInterval(shopPreviewInterval);
+            shopPreviewInterval = null;
+        }
+        
+        applyAvatarCosmetics(originalEquippedBeforePreview);
+        originalEquippedBeforePreview = null;
+        shopPreviewTimeout = null;
+
+        if (button) {
+            button.textContent = 'Preview';
+            button.disabled = false;
+        }
+    }, 5000);
 }
 
 function initShopPage() {
     const list = document.getElementById('shop-list');
     const balanceEl = document.getElementById('shop-balance');
-    const filterEl = document.getElementById('shop-filter');
+    const tabsContainer = document.getElementById('shop-tabs');
     const messageEl = document.getElementById('shop-message');
-    if (!list || !balanceEl || !filterEl) return;
+    if (!list || !balanceEl || !tabsContainer) return;
+
+    let activeFilter = 'all';
 
     const render = () => {
         const wallet = getWallet();
         balanceEl.textContent = String(wallet.points);
         list.innerHTML = '';
 
-        const filter = filterEl.value;
-        const items = getShopItems().filter(item => filter === 'all' || item.slot === filter);
+        const items = getShopItems().filter(item => activeFilter === 'all' || item.slot === activeFilter);
 
         items.forEach(item => {
             const owned = isOwned(item.id);
@@ -1115,6 +1254,9 @@ function initShopPage() {
             const emoji = document.createElement('div');
             emoji.className = 'shop-item-emoji';
             emoji.textContent = item.emoji || '🎁';
+            if (item.slot === 'background') {
+                emoji.style.backgroundImage = AVATAR_BACKGROUNDS[item.id] || '';
+            }
 
             const h = document.createElement('h3');
             h.textContent = item.name;
@@ -1128,6 +1270,9 @@ function initShopPage() {
 
             const actions = document.createElement('div');
             actions.className = 'card-actions';
+
+            const equipped = getEquipped();
+            const isCurrentlyEquipped = equipped[item.slot] === item.id;
 
             if (!owned) {
                 const buy = document.createElement('button');
@@ -1167,6 +1312,17 @@ function initShopPage() {
                 actions.appendChild(equip);
             }
 
+            if (!isCurrentlyEquipped) {
+                const previewBtn = document.createElement('button');
+                previewBtn.className = 'button button-secondary preview-btn';
+                previewBtn.type = 'button';
+                previewBtn.textContent = 'Preview';
+                previewBtn.onclick = (e) => {
+                    triggerShopPreview(item, e.currentTarget);
+                };
+                actions.appendChild(previewBtn);
+            }
+
             card.appendChild(emoji);
             card.appendChild(h);
             card.appendChild(p);
@@ -1176,7 +1332,16 @@ function initShopPage() {
         });
     };
 
-    filterEl.onchange = () => render();
+    const tabButtons = tabsContainer.querySelectorAll('.tab-button');
+    tabButtons.forEach(btn => {
+        btn.onclick = () => {
+            tabButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter;
+            render();
+        };
+    });
+
     render();
 }
 
@@ -1257,6 +1422,106 @@ function initProfilePage() {
     };
 }
 
+const AVATAR_BACKGROUNDS = {
+    'bg_none': '',
+    'bg_sky': 'linear-gradient(135deg, #e0f2fe 0%, #ffffff 100%)',
+    'bg_space': 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #020617 100%)',
+    'bg_sunset': 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 30%, #fecdd3 70%, #f472b6 100%)',
+    'bg_ocean': 'linear-gradient(135deg, #ecfeff 0%, #cffafe 30%, #22d3ee 75%, #0891b2 100%)',
+    'bg_neon': 'linear-gradient(135deg, #09090b 0%, #180828 50%, #09090b 100%)',
+    'bg_volcano': 'linear-gradient(135deg, #1c0a0a 0%, #450a0a 40%, #7f1d1d 80%, #991b1b 100%)',
+    'bg_aurora': 'linear-gradient(135deg, #022c22 0%, #064e3b 40%, #022c22 80%, #020617 100%)',
+    'bg_cyberpunk': 'linear-gradient(135deg, #180018 0%, #080018 50%, #00181c 100%)'
+};
+
+function applyAvatarCosmetics(customEq) {
+    const eq = customEq || getEquipped();
+    const background = AVATAR_BACKGROUNDS[eq.background] || "";
+    document.querySelectorAll('.profile-chip-avatar, .avatar-figure').forEach(avatar => {
+        avatar.style.backgroundImage = background;
+    });
+
+    // Add equipped hat emoji next to the "Coding Champions" title
+    const brandHeading = document.querySelector('.brand h1, .brand span, .course-header .brand span:last-child');
+    if (brandHeading) {
+        let hatSpan = brandHeading.querySelector('.title-hat-emoji');
+        if (!hatSpan) {
+            hatSpan = document.createElement('span');
+            hatSpan.className = 'title-hat-emoji';
+            hatSpan.style.marginLeft = '8px';
+            brandHeading.appendChild(hatSpan);
+        }
+        
+        const hatItems = {
+            'hat_party': '🥳',
+            'hat_cap': '🧢',
+            'hat_pirate': '🏴‍☠️',
+            'hat_top': '🎩',
+            'hat_grad': '🎓',
+            'hat_sombrero': '👒',
+            'hat_detective': '🕵️',
+            'hat_space_helmet': '🧑‍🚀',
+            'hat_halo': '😇',
+            'hat_crown': '👑'
+        };
+        const hatEmoji = hatItems[eq.hat] || '';
+        hatSpan.textContent = hatEmoji;
+    }
+
+    // Apply the equipped shell to card and section borders.
+    const borderStyles = {
+        'shell_none': { color: '', style: '', width: '' },
+        'shell_ruby': { color: '#ef4444', style: 'solid', width: '2px' },
+        'shell_gold': { color: '#fbbf24', style: 'solid', width: '2px' },
+        'shell_lava': { color: '#f97316', style: 'dotted', width: '2.5px' },
+        'shell_space': { color: '#10b981', style: 'dashed', width: '2px' },
+        'shell_emerald': { color: '#059669', style: 'solid', width: '2px' },
+        'shell_diamond': { color: '#38bdf8', style: 'double', width: '3.5px' },
+        'shell_cyber': { color: '#d946ef', style: 'dashed', width: '2px' },
+        'shell_rainbow': { color: '#ec4899', style: 'solid', width: '2.5px' }
+    };
+
+    const shell = borderStyles[eq.shell] || borderStyles['shell_none'];
+    const elementsToBorder = document.querySelectorAll('.card, .lesson-card, header, section, .completion-panel, .learning-step');
+    elementsToBorder.forEach(el => {
+        if (shell.color) {
+            el.style.borderColor = shell.color;
+            el.style.borderStyle = shell.style;
+            el.style.borderWidth = shell.width;
+        } else {
+            el.style.borderColor = '';
+            el.style.borderStyle = '';
+            el.style.borderWidth = '';
+        }
+    });
+}
+
+// --- Collapsible progress sidebar (Linux / Markdown / SVG lesson pages) ---
+// Each toggle button declares its own portal and storage key via data-attributes,
+// so the collapsed state is remembered per lesson page but always starts expanded
+// the first time a page is visited.
+function initSidebarCollapseToggles() {
+    document.querySelectorAll('[data-sidebar-toggle]').forEach(btn => {
+        const portal = document.querySelector(btn.getAttribute('data-target'));
+        const key = btn.getAttribute('data-storage-key');
+        if (!portal || !key) return;
+
+        const setState = collapsed => {
+            portal.classList.toggle('sidebar-collapsed', collapsed);
+            btn.setAttribute('aria-expanded', String(!collapsed));
+            btn.title = collapsed ? 'Expand progress sidebar' : 'Collapse progress sidebar';
+        };
+
+        setState(localStorage.getItem(key) === '1');
+
+        btn.addEventListener('click', () => {
+            const collapsed = !portal.classList.contains('sidebar-collapsed');
+            setState(collapsed);
+            localStorage.setItem(key, collapsed ? '1' : '0');
+        });
+    });
+}
+
 // --- Main Execution ---
 function main() {
     // Wait for DOM content loaded if script runs before DOM
@@ -1267,6 +1532,8 @@ function main() {
     ALL_DATA = window.ALL_DATA;
     ensureStarterData();
     updateHeaderStatus();
+    applyAvatarCosmetics();
+    initSidebarCollapseToggles();
 
     if (document.getElementById('challenge-selection')) {
         initIndexPage();

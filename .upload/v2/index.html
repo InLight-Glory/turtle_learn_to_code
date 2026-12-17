@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A connected, stair-step coding curriculum from foundations to professional language pathways.">
+    <title>Coding Champions — Learning Map</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../styles/theme-picker.css">
+    <script src="../styles/theme-picker.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <a class="brand" href="../index.html"><span class="brand-mark">CC</span><span>Coding Champions</span></a>
+        <nav aria-label="Main navigation">
+            <a href="#foundations">Foundations</a><a href="#paths">Language paths</a><a href="project-generator.html">Robot projects</a><a
+                href="../markdown.html">Markdown</a><a href="../projects.html">Projects</a><a
+                href="../profile.html">Profile</a>
+        </nav>
+        <div class="theme-header-actions">
+            <div class="theme-picker"></div>
+            <div class="points"><span aria-hidden="true">⭐</span> <span id="point-count">0</span> pts</div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div>
+                <p class="eyebrow">A connected K–12 coding journey</p>
+                <h1>One skill becomes the step beneath the next.</h1>
+                <p class="lede">Start with visual problem-solving. Revisit ideas in harder settings. Then carry the same
+                    mental models into Python, HTML & CSS, PHP, Dart, or React.</p>
+                <a class="primary-button" id="continue-button" href="#foundations">Find my next lesson</a>
+            </div>
+            <div class="hero-stair" aria-label="Learning progression: learn, practice, combine, build">
+                <div><b>1</b><span>Learn</span></div>
+                <div><b>2</b><span>Practice</span></div>
+                <div><b>3</b><span>Combine</span></div>
+                <div><b>4</b><span>Build</span></div>
+            </div>
+        </section>
+
+        <section class="progress-panel" aria-labelledby="progress-title">
+            <div>
+                <p class="eyebrow">Your learning map</p>
+                <h2 id="progress-title">Core Foundations</h2>
+                <p id="progress-copy"></p>
+            </div>
+            <div class="progress-ring" id="progress-ring"><strong id="progress-percent">0%</strong><span>complete</span>
+            </div>
+        </section>
+
+        <section id="foundations" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Spiral curriculum</p>
+                    <h2>Foundations staircase</h2>
+                    <p>Lessons unlock in order. Each stage names the skills it reuses so practice feels connected.</p>
+                </div>
+                <label class="preview-switch"><input id="preview-toggle" type="checkbox"> Teacher preview</label>
+            </div>
+            <div id="mastery-list" class="mastery-list" aria-label="Concept mastery"></div>
+            <div id="foundation-list" class="foundation-list"></div>
+        </section>
+
+
+
+        <section id="robot-projects" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Apply what you know</p>
+                    <h2>Robot client project generator</h2>
+                    <p>Generate random HTML, React, or Dart client requests with exact names, required order, layout rules, design ranges, and a 100-point robot review.</p>
+                </div>
+                <a class="primary-button" href="project-generator.html">Open generator</a>
+            </div>
+        </section>
+
+        <section id="paths" class="content-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">After the basics</p>
+                    <h2>Choose a language pathway</h2>
+                    <p>Every technology has Beginner, Intermediate, and Professional levels. Each level ends in a
+                        substantial project.</p>
+                </div>
+                <label class="filter-label">Language <select id="language-filter">
+                        <option value="all">All</option>
+                    </select></label>
+            </div>
+            <div id="readiness-message" class="readiness-message" aria-live="polite"></div>
+            <div id="path-list" class="path-list"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Coding Champions curriculum prototype v2 · Existing progress stays on this device.</p><a
+            href="../index.html">Open the original MVP</a>
+    </footer>
+    <script src="../data.js"></script>
+    <script src="curriculum.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

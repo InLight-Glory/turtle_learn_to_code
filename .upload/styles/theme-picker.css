@@ -1,0 +1,384 @@
+/* Page palettes for the original app and the v2 learning pages. */
+:root[data-app-theme="white-dark"] {
+    --wash: #0f172a;
+    --paper: #1b263a;
+    --ink: #e5e7eb;
+    --blue: #7cb9ff;
+}
+
+:root[data-app-theme="ocean"] {
+    --wash: #e6f5ff;
+    --paper: #f6fcff;
+    --ink: #0f3550;
+    --blue: #006ba3;
+}
+
+:root[data-app-theme="ocean-dark"] {
+    --wash: #061724;
+    --paper: #102939;
+    --ink: #e2f2fc;
+    --blue: #6bd2ff;
+}
+
+:root[data-app-theme="forest"] {
+    --wash: #edf6df;
+    --paper: #fbfef4;
+    --ink: #173923;
+    --blue: #167440;
+}
+
+:root[data-app-theme="forest-dark"] {
+    --wash: #0d1c13;
+    --paper: #192d20;
+    --ink: #e5f3e5;
+    --blue: #81dba0;
+}
+
+:root[data-app-theme="sunrise"] {
+    --wash: #fff0e3;
+    --paper: #fffbf4;
+    --ink: #462820;
+    --blue: #a13d52;
+}
+
+:root[data-app-theme="sunrise-dark"] {
+    --wash: #221323;
+    --paper: #341f35;
+    --ink: #f8e9f2;
+    --blue: #f9a8c4;
+}
+
+:root[data-app-theme] {
+    color-scheme: light;
+    --muted: color-mix(in srgb, var(--ink) 78%, var(--paper));
+    --line: color-mix(in srgb, var(--ink) 24%, var(--paper));
+    --theme-highlight: color-mix(in srgb, var(--blue) 13%, var(--paper));
+    --theme-action: var(--blue);
+    --theme-accent-border: color-mix(in srgb, var(--blue) 48%, var(--paper));
+    --primary-color: var(--blue);
+    --background-color: var(--wash);
+    --text-color: var(--ink);
+    --light-gray: var(--line);
+
+    --lx-panel-bg: var(--paper);
+    --lx-border: var(--line);
+    --lx-muted: var(--muted);
+    --md-panel-bg: var(--paper);
+    --md-editor-bg: var(--wash);
+    --md-border-color: var(--line);
+    --md-text-muted: var(--muted);
+    --svg-panel-bg: var(--paper);
+    --svg-editor-bg: var(--wash);
+    --svg-border-color: var(--line);
+    --svg-text-muted: var(--muted);
+}
+
+:root[data-app-theme$="-dark"] {
+    color-scheme: dark;
+    --theme-action: color-mix(in srgb, var(--blue) 48%, #081327);
+    --green: #80d9ab;
+    --shadow: 0 14px 40px rgba(0, 0, 0, 0.19);
+}
+
+.theme-picker:empty {
+    display: none;
+}
+
+.theme-picker,
+.theme-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.profile-chip-avatar[style*="background-image"] {
+    padding: 3px;
+    border-radius: 6px;
+}
+
+.header-status {
+    gap: 0.75rem;
+}
+
+.theme-picker {
+    flex: none;
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.theme-picker-label,
+.theme-picker-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.theme-picker select {
+    min-height: 36px;
+    padding: 4px 6px;
+    border: 1px solid var(--theme-accent-border, var(--line));
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.theme-picker-toggle {
+    min-height: 36px;
+    cursor: pointer;
+}
+
+.theme-picker-toggle input {
+    appearance: none;
+    position: relative;
+    width: 2rem;
+    height: 1.125rem;
+    margin: 0;
+    border: 1px solid var(--muted);
+    border-radius: 1rem;
+    background: var(--paper);
+    cursor: pointer;
+}
+
+.theme-picker-toggle input::before {
+    content: "";
+    position: absolute;
+    inset: 2px auto 2px 2px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.theme-picker-toggle input:checked {
+    border-color: var(--blue);
+    background: var(--theme-action, var(--blue));
+}
+
+.theme-picker-toggle input:checked::before {
+    inset-inline: auto 2px;
+    background: white;
+}
+
+.theme-picker :focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* Keep the controls with the profile or progress display, with room to wrap. */
+@media (min-width: 1240px) {
+    .header-bar {
+        max-width: 1380px;
+    }
+}
+
+@media (min-width: 1181px) and (max-width: 1239px) {
+    .header-bar > nav {
+        order: 3;
+        flex: 1 0 100%;
+        justify-content: flex-start;
+    }
+}
+
+.theme-header-actions {
+    flex-wrap: wrap;
+}
+
+.course-header .theme-header-actions {
+    justify-self: end;
+    justify-content: flex-end;
+}
+
+@media (max-width: 640px) {
+    .course-header .theme-header-actions {
+        display: contents;
+    }
+
+    .course-header .theme-picker {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (forced-colors: active) {
+    .theme-picker-toggle input {
+        appearance: auto;
+        width: 1rem;
+        height: 1rem;
+    }
+
+    .theme-picker-toggle input::before {
+        content: none;
+    }
+}
+
+/* Surface colors shared by the app shells, workspaces and dialogs. */
+:root[data-app-theme] :where(
+    body > header, .panel, .card, .modal-content, .avatar-preview, #challenge-list a,
+    #layout-select, .button.button-secondary, .modal-btn.button-secondary, .grade-btn,
+    input[type="text"]:not(.lx-input), select,
+    .learning-step, .course-gate > div, .secondary-button, .secondary-action,
+    .brief-controls, .client-brief, .requirement-grid article, .workspace-panel,
+    .robot-review, .preview-heading, .runtime-controls textarea, .time-pill,
+    .md-textarea:focus, .svg-textarea:focus,
+    .lesson-card, .lesson-frame, .path-card
+) {
+    background-color: var(--paper);
+}
+
+:root[data-app-theme] :where(
+    .python-course, .generator-page, #code-editor, .tab-button, .check-results, .path-preview,
+    .prediction-options button:not(.is-correct), .review-item:not(.pass, .fail),
+    .mastery-chip, .lesson-card.is-locked, .path-card.is-locked, .lesson-context
+) {
+    background-color: var(--wash);
+}
+
+:root[data-app-theme] :where(
+    nav ul li a:not(.hare-link):hover, nav ul li a.active, nav ul li a[style*="font-weight: bold"],
+    .grade-btn:not(.active):hover, .tab-button:not(.active):hover,
+    .prediction-options button:not(.is-correct):hover, .step-number,
+    .profile-chip, .points, .brief-tags span, .status-pill, .robot-avatar,
+    .lesson-number, .skill-row span, .mastery-practicing
+) {
+    background-color: var(--theme-highlight);
+    color: var(--ink);
+}
+
+:root[data-app-theme] :where(.profile-chip, .points) {
+    border-color: var(--theme-accent-border);
+}
+
+:root[data-app-theme] :where(
+    .button:not(.button-secondary), .modal-btn:not(.button-secondary),
+    .grade-btn.active, .tab-button.active, .brand-mark, .primary-button
+) {
+    background-color: var(--theme-action);
+    color: white;
+}
+
+:root[data-app-theme] :where(.button, .modal-btn, .primary-button):hover {
+    border-color: var(--theme-accent-border);
+}
+
+:root[data-app-theme] :where(.button, .modal-btn, .primary-button):not(.button-secondary):hover {
+    background-color: color-mix(in srgb, var(--theme-action) 88%, black);
+}
+
+:root[data-app-theme] :where(#challenge-instructions, #code-editor) {
+    color: var(--ink);
+}
+
+:root[data-app-theme] #code-editor:focus {
+    background-color: var(--paper);
+}
+
+:root[data-app-theme] #challenge-instructions code {
+    background-color: var(--theme-highlight);
+    color: var(--blue);
+}
+
+:root[data-app-theme] .progress-panel {
+    background: var(--paper);
+}
+
+:root[data-app-theme] .progress-ring {
+    background: radial-gradient(closest-side, var(--paper) 75%, transparent 76%),
+        conic-gradient(var(--blue) var(--progress), var(--line) 0);
+}
+
+:root[data-app-theme] .lesson-card.is-complete .lesson-number {
+    background: var(--theme-action);
+    color: white;
+}
+
+:root[data-app-theme$="-dark"] .completed-challenge {
+    background-color: #183429 !important;
+    border-color: #43765f !important;
+}
+
+:root[data-app-theme$="-dark"] :where(
+    .lesson-card.is-complete, .prediction-options button.is-correct, .readiness-message.is-ready,
+    .mastery-strong
+) {
+    background-color: #183429;
+    border-color: #43765f;
+}
+
+:root[data-app-theme$="-dark"] :where(.readiness-message:not(.is-ready), .module-stair li.module-mini-challenge) {
+    background-color: #3a2d16;
+}
+
+:root[data-app-theme$="-dark"] .module-mini-challenge small,
+:root[data-app-theme$="-dark"] .retrieve-step .step-label {
+    color: #ffce75;
+}
+
+:root[data-app-theme$="-dark"] .module-stair li.module-progress-challenge {
+    background-color: #322644;
+}
+
+:root[data-app-theme$="-dark"] .module-progress-challenge small {
+    color: #d8baff;
+}
+
+:root[data-app-theme$="-dark"] .debug-step .step-label {
+    color: #7bdaff;
+}
+
+:root[data-app-theme$="-dark"] :is(.inline-feedback.is-success, .check-results li.pass, .runtime-status.is-ready) {
+    color: #80d9ab;
+}
+
+:root[data-app-theme$="-dark"] :is(.inline-feedback.is-error, .check-results li.fail) {
+    color: #ffb4ad;
+}
+
+/* Match the tutorial chrome to the page palette. */
+:root[data-app-theme] :where(
+    .markdown-portal .panel-header, .svg-portal .panel-header,
+    .lx-panel-header:not(.lx-terminal-header), .showcase-grid, .lx-showcase, .lx-badge:not(.earned),
+    .lx-streak:not(.hot)
+) {
+    background-color: var(--wash);
+}
+
+:root[data-app-theme] :where(
+    .md-header-left h2, .svg-header-left h2, .lx-header-left h2,
+    .markdown-portal .panel-header h3, .svg-portal .panel-header h3,
+    .lx-panel-header:not(.lx-terminal-header) h3, .explanation-card, .lx-explanation-card,
+    .md-textarea, .svg-textarea, .lx-streak:not(.hot)
+) {
+    color: var(--ink);
+}
+
+:root[data-app-theme] :where(.lx-chapter-head, .lx-level-item) {
+    color: var(--muted);
+}
+
+:root[data-app-theme] :where(.level-item:hover, .level-item.active, .lx-level-item:hover, .lx-level-item.active) {
+    background-color: var(--theme-highlight);
+    color: var(--blue);
+}
+
+:root[data-app-theme] :where(.level-item.active .level-reward) {
+    color: var(--blue);
+}
+
+:root[data-app-theme$="-dark"] :where(.lx-level-item.done .lx-level-name) {
+    color: var(--green);
+}
+
+:root[data-app-theme$="-dark"] :where(.lx-terminal-header, .lx-terminal-footer) {
+    background-color: #111c33;
+}
+
+:root[data-app-theme$="-dark"] :where(.lx-terminal-header h3, .lx-terminal-footer, .lx-sys-dim) {
+    color: #a5b3c8;
+}
+
+:root[data-app-theme$="-dark"] #lx-input {
+    background: transparent;
+    color: #f8fafc;
+}

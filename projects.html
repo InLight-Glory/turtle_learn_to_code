@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects - Coding Champions</title>
     <link rel="stylesheet" href="style.css">
     <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
 </head>
+
 <body>
     <header>
         <div class="container header-bar">
@@ -17,12 +21,17 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
                     <li><a href="profile.html">Profile</a></li>
                 </ul>
             </nav>
             <div class="header-status">
+                <div class="theme-picker"></div>
                 <a class="profile-chip" href="profile.html" aria-label="Open profile">
                     <span class="profile-chip-avatar" id="header-avatar">🐢</span>
                     <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
@@ -34,8 +43,13 @@
         <div class="container">
             <section>
                 <h2>Projects</h2>
-                <p>Projects are multi-step journeys that turn skills into something you can show off. Finish all steps to earn big rewards.</p>
+                <p>Projects are multi-step journeys that turn skills into something you can show off. Finish all steps
+                    to earn big rewards.</p>
                 <div class="card-grid" id="project-list"></div>
+            </section>
+
+            <section id="svg-workshop-section" style="margin-top: 28px;">
+                <!-- Populated dynamically via script.js -->
             </section>
         </div>
     </main>
@@ -47,5 +61,5 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
-</html>
 
+</html>

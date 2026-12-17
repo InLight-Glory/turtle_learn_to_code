@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Profile - Coding Champions</title>
     <link rel="stylesheet" href="style.css">
     <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
 </head>
+
 <body>
     <header>
         <div class="container header-bar">
@@ -17,12 +21,17 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
                     <li><a href="profile.html">Profile</a></li>
                 </ul>
             </nav>
             <div class="header-status">
+                <div class="theme-picker"></div>
                 <a class="profile-chip" href="profile.html" aria-label="Open profile">
                     <span class="profile-chip-avatar" id="header-avatar">🐢</span>
                     <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
@@ -48,8 +57,10 @@
 
                     <div class="panel" style="box-shadow:none; border: 1px solid var(--light-gray);">
                         <h3 style="margin-bottom: 10px;">Details</h3>
-                        <label for="profile-name" style="display:block; margin-bottom:6px; font-weight:bold;">Display name</label>
-                        <input id="profile-name" type="text" maxlength="24" placeholder="Coder Turtle" style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);">
+                        <label for="profile-name" style="display:block; margin-bottom:6px; font-weight:bold;">Display
+                            name</label>
+                        <input id="profile-name" type="text" maxlength="24" placeholder="Coder Turtle"
+                            style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);">
                         <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
                             <button class="button" id="save-profile-btn" type="button">Save</button>
                             <a class="button button-secondary" href="shop.html">Go to Shop</a>
@@ -60,18 +71,22 @@
                         <h3 style="margin-bottom: 10px;">Equipment</h3>
                         <div style="display:grid; grid-template-columns: 1fr; gap: 12px;">
                             <label>Background
-                                <select id="equip-background" style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
+                                <select id="equip-background"
+                                    style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
                             </label>
                             <label>Hat
-                                <select id="equip-hat" style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
+                                <select id="equip-hat"
+                                    style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
                             </label>
                             <label>Shell
-                                <select id="equip-shell" style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
+                                <select id="equip-shell"
+                                    style="width:100%; padding:10px; border-radius:6px; border: 1px solid var(--light-gray);"></select>
                             </label>
                         </div>
                         <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
                             <button class="button" id="save-equipment-btn" type="button">Equip</button>
-                            <button class="button button-secondary" id="reset-progress-btn" type="button">Reset Progress</button>
+                            <button class="button button-secondary" id="reset-progress-btn" type="button">Reset
+                                Progress</button>
                         </div>
                         <div id="profile-message" style="margin-top:12px; display:none;"></div>
                     </div>
@@ -87,5 +102,5 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
-</html>
 
+</html>

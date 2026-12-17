@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shop - Coding Champions</title>
     <link rel="stylesheet" href="style.css">
     <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
 </head>
+
 <body>
     <header>
         <div class="container header-bar">
@@ -17,12 +21,17 @@
                 <ul>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
                     <li><a href="profile.html">Profile</a></li>
                 </ul>
             </nav>
             <div class="header-status">
+                <div class="theme-picker"></div>
                 <a class="profile-chip" href="profile.html" aria-label="Open profile">
                     <span class="profile-chip-avatar" id="header-avatar">🐢</span>
                     <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
@@ -34,18 +43,19 @@
         <div class="container">
             <section>
                 <h2>Shop</h2>
-                <p>Spend points to decorate your avatar. Earn points by completing challenges and finishing projects.</p>
-                <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:14px;">
-                    <span class="pill" aria-label="Current points balance">Balance: <strong><span id="shop-balance">0</span></strong> pts</span>
-                    <label class="pill" for="shop-filter">
-                        Filter:
-                        <select id="shop-filter">
-                            <option value="all">All</option>
-                            <option value="background">Background</option>
-                            <option value="hat">Hat</option>
-                            <option value="shell">Shell</option>
-                        </select>
-                    </label>
+                <p>Spend points to decorate your avatar. Earn points by completing challenges and finishing projects.
+                </p>
+                <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+                    <div>
+                        <span class="pill" aria-label="Current points balance">Balance: <strong><span
+                                    id="shop-balance">0</span></strong> pts</span>
+                    </div>
+                    <div class="shop-tabs" id="shop-tabs">
+                        <button type="button" class="tab-button active" data-filter="all">All Items</button>
+                        <button type="button" class="tab-button" data-filter="background">Backgrounds 🌅</button>
+                        <button type="button" class="tab-button" data-filter="hat">Hats 🎩</button>
+                        <button type="button" class="tab-button" data-filter="shell">Shells 🟩</button>
+                    </div>
                 </div>
                 <div id="shop-message" style="margin-top:12px; display:none;"></div>
                 <div class="card-grid" id="shop-list" style="margin-top:16px;"></div>
@@ -60,5 +70,5 @@
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
-</html>
 
+</html>

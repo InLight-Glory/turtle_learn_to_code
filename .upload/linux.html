@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Bootcamp - Coding Champions</title>
+    <!-- Modern Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link id="theme-stylesheet" rel="stylesheet" href="styles/theme-default.css">
+    <link rel="stylesheet" href="styles/linux.css">
+    <link rel="stylesheet" href="lpic/lpic.css">
+
+    <link rel="stylesheet" href="styles/theme-picker.css">
+    <script src="styles/theme-picker.js" defer></script>
+</head>
+
+<body style="position: relative; min-height: 100vh;">
+    <!-- Confetti Overlay for Success Celebrations -->
+    <div class="confetti-canvas-container">
+        <canvas id="confetti-canvas"></canvas>
+    </div>
+
+    <header>
+        <div class="container header-bar">
+            <div class="brand">
+                <h1>Coding Champions</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="challenge.html">Challenges</a></li>
+                    <li><a href="markdown.html">Markdown</a></li>
+                    <li><a href="linux.html" class="active"
+                            style="font-weight: bold; border-bottom: 2px solid var(--lx-accent);">Linux</a></li>
+                    <li><a class="hare-link" href="hare/">The Hare</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="v2/">v2</a></li>
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
+            <div class="header-status">
+                <div class="theme-picker"></div>
+                <a class="profile-chip" href="profile.html" aria-label="Open profile">
+                    <span class="profile-chip-avatar" id="header-avatar">🐢</span>
+                    <span class="profile-chip-points"><span id="header-points">0</span> pts</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main style="margin: 0 auto; padding: 20px;">
+        <div class="lx-modebar" role="tablist" aria-label="Linux learning path">
+            <button type="button" class="lx-mode is-on" data-mode="bootcamp" role="tab" aria-selected="true">Bootcamp</button>
+            <button type="button" class="lx-mode" data-mode="lpic1" role="tab" aria-selected="false">LPIC-1</button>
+            <button type="button" class="lx-mode" data-mode="lpic2" role="tab" aria-selected="false">LPIC-2</button>
+            <button type="button" class="lx-mode" data-mode="lpic3" role="tab" aria-selected="false">LPIC-3</button>
+        </div>
+        <div id="lpic-root" class="lpic-root" hidden></div>
+        <div class="lx-portal">
+            <!-- Sidebar: Missions, Badges, Command Rack -->
+            <aside class="lx-sidebar">
+                <button type="button" class="lx-sidebar-toggle" data-sidebar-toggle data-target=".lx-portal"
+                    data-storage-key="cc_lx_sidebar_collapsed_v1" aria-expanded="true"
+                    aria-label="Collapse progress sidebar" title="Collapse progress sidebar">
+                    <span aria-hidden="true">◀</span>
+                </button>
+                <div class="lx-sidebar-header">
+                    <h3>Linux Bootcamp <a href="https://bellard.org/jslinux/" target="_blank">💻</a></h3>
+                    <p id="lx-rank">Rank: Terminal Tourist</p>
+                    <div class="lx-rank-bar">
+                        <div class="lx-rank-fill" id="lx-rank-fill"></div>
+                    </div>
+                </div>
+
+                <div class="lx-sidebar-scroll">
+                    <div class="lx-sidebar-section">
+                        <h4>Missions</h4>
+                        <div id="lx-levels" class="lx-levels-list">
+                            <!-- Loaded dynamically via linux.js -->
+                        </div>
+                    </div>
+
+                    <div class="lx-sidebar-section">
+                        <h4>Badge Shelf <span class="lx-section-count" id="lx-badge-count">0/15</span></h4>
+                        <div id="lx-badges" class="lx-badge-shelf">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="lx-sidebar-section">
+                        <h4>Command Rack <span class="lx-section-count" id="lx-rack-count">0 mastered</span></h4>
+                        <p class="lx-rack-help">Use a command 6 times to master it (+10 pts each).</p>
+                        <div id="lx-rack" class="lx-rack">
+                            <!-- Loaded dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Interactive Workspace -->
+            <section class="lx-workspace">
+                <!-- Workspace Header Bar -->
+                <div class="lx-header-panel">
+                    <div class="lx-header-left">
+                        <h2 id="lx-level-title">Mission 1 <span
+                                class="difficulty-pill difficulty-beginner">Beginner</span></h2>
+                    </div>
+                    <div class="lx-header-right">
+                        <div class="lx-streak" id="lx-streak" title="Levels solved in a row without peeking at a hint">
+                            🔥 <span id="lx-streak-count">0</span> streak
+                        </div>
+                        <div class="reward-badge">
+                            ⭐ <span id="lx-reward-pts">+15 pts</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lx-panels-container">
+                    <!-- Left Stack: Briefing + Mission -->
+                    <div class="lx-panel-left-stack">
+                        <!-- Pane 1: Learn / Show -->
+                        <div class="lx-panel">
+                            <div class="lx-panel-header">
+                                <h3>1. Show (Learn the Command)</h3>
+                            </div>
+                            <div id="lx-panel-learn" class="lx-panel-body">
+                                <div id="lx-explanation" class="lx-explanation-card">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div class="lx-showcase">
+                                    <div class="lx-showcase-col">
+                                        <span class="lx-showcase-title">Command you type</span>
+                                        <pre id="lx-show-code" class="lx-showcase-box lx-code"></pre>
+                                    </div>
+                                    <div class="lx-showcase-col">
+                                        <span class="lx-showcase-title">What it prints</span>
+                                        <pre id="lx-show-output" class="lx-showcase-box lx-code lx-code-dim"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pane 2: Mission + Checklist -->
+                        <div class="lx-panel">
+                            <div class="lx-panel-header">
+                                <h3>2. Apply (Your Mission)</h3>
+                                <button id="lx-hint-btn" class="lx-hint-btn">🔒 Peek Hint (costs bonus)</button>
+                            </div>
+                            <div id="lx-panel-apply" class="lx-panel-body">
+                                <div id="lx-goal" class="lx-goal">
+                                    <!-- Loaded dynamically -->
+                                </div>
+                                <div id="lx-hint-text" class="lx-hint-box"></div>
+
+                                <span class="lx-showcase-title">Mission Checklist</span>
+                                <div id="lx-checks" class="lx-checklist">
+                                    <!-- Status ticks -->
+                                </div>
+
+                                <!-- Success Completion Widget -->
+                                <div id="lx-success" class="lx-success-banner">
+                                    <div class="lx-success-text">
+                                        <h4>🎉 Mission Complete!</h4>
+                                        <p id="lx-success-detail">Points added to your wallet.</p>
+                                    </div>
+                                    <button id="lx-next-btn" class="button-success">Next Mission ➔</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: The Terminal -->
+                    <div class="lx-panel lx-terminal-panel">
+                        <div class="lx-panel-header lx-terminal-header">
+                            <div class="lx-window-dots"><span></span><span></span><span></span></div>
+                            <h3>champ@turtle: ~ — bash</h3>
+                            <button id="lx-reset-btn" class="lx-reset-btn" title="Reset this mission's sandbox">↻
+                                Reset Sandbox</button>
+                        </div>
+                        <div id="lx-terminal" class="lx-terminal">
+                            <div id="lx-output" class="lx-output"></div>
+                            <div class="lx-input-line">
+                                <span id="lx-prompt" class="lx-prompt">champ@turtle:~$</span>
+                                <input id="lx-input" class="lx-input" type="text" autocomplete="off"
+                                    autocapitalize="off" spellcheck="false" aria-label="Terminal input">
+                            </div>
+                        </div>
+                        <div class="lx-terminal-footer">
+                            <span><kbd>↑</kbd>/<kbd>↓</kbd> history</span>
+                            <span><kbd>Tab</kbd> autocomplete</span>
+                            <span><kbd>Ctrl</kbd>+<kbd>L</kbd> clear</span>
+                            <span>Type <code>help</code> or <code>man ls</code></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Badge Unlock Toast -->
+    <div id="lx-badge-toast" class="lx-badge-toast">
+        <div class="lx-badge-toast-icon" id="lx-badge-toast-icon">🧭</div>
+        <div>
+            <div class="lx-badge-toast-label">Badge Unlocked!</div>
+            <div class="lx-badge-toast-name" id="lx-badge-toast-name">Navigator</div>
+            <div class="lx-badge-toast-desc" id="lx-badge-toast-desc"></div>
+        </div>
+    </div>
+
+    <!-- Final Crown Ceremony -->
+    <div id="lx-crown-overlay" class="lx-crown-overlay">
+        <div class="lx-crown-card">
+            <div class="lx-crown-icon" id="lx-crown-icon">👑</div>
+            <h2 id="lx-crown-title">Proficient Linux User</h2>
+            <p class="lx-crown-sub">Certified by Coding Champions</p>
+            <p class="lx-crown-name" id="lx-crown-name">Coder Turtle</p>
+            <div class="lx-crown-stats" id="lx-crown-stats"></div>
+            <p class="lx-crown-quote" id="lx-crown-quote">"The terminal is not scary. It is just waiting for your
+                next command."</p>
+            <button id="lx-crown-close" class="button-success">Wear the Crown</button>
+        </div>
+    </div>
+
+    <!-- Load scripts in order -->
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script src="linux.js"></script>
+    <!-- LPIC lessons are original exam drills. 300 and 306 load the same way when those PDFs arrive. -->
+    <script src="lpic/lpic1-101.js"></script>
+    <script src="lpic/lpic1-102.js"></script>
+    <script src="lpic/lpic2-201.js"></script>
+    <script src="lpic/lpic2-202.js"></script>
+    <script src="lpic/lpic3-303.js"></script>
+    <script src="lpic/lpic3-305.js"></script>
+    <script src="lpic/lpic.js"></script>
+</body>
+
+</html>
